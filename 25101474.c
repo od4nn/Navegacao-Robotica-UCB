@@ -36,6 +36,10 @@ static Posicao * CriarPosicao (int x, int y) {
 }
 
 Caminho * InicializarCaminho(const char *Sequencia, int xInicial, int yInicial) {
+    if (Sequencia == NULL) {
+        return NULL;
+    }
+
     Caminho * novo_caminho = malloc(sizeof(Caminho));
 
     if (novo_caminho == NULL) {
@@ -57,10 +61,63 @@ Caminho * InicializarCaminho(const char *Sequencia, int xInicial, int yInicial) 
     novo_caminho->Instrucoes = NULL;
     novo_caminho->N = 0;
 
+    int xAtual = xInicial;
+    int yAtual = yInicial;
+
+    int i = 0;
+
+    Comando * ultimo_comando = NULL;
+
+    while (Sequencia[i] != '\0') {
+        if (!ComandoValido(Sequencia[i])) {
+            DestruirCaminho(novo_caminho);
+
+            return NULL;
+        }
+
+        Comando * novo_comando = CriarComando(Sequencia[i]);
+
+        if (novo_comando == NULL) {
+            DestruirCaminho(novo_caminho);
+            return NULL;
+        }
+
+        if (novo_caminho->Instrucoes == NULL) {
+            novo_caminho->Instrucoes = novo_comando;
+        } else {
+            ultimo_comando->Proximo = novo_comando;
+        }
+
+        ultimo_comando = novo_comando;
+        novo_caminho->N++;
+
+        i++;
+    }
     return novo_caminho;
 }
 
 void DestruirCaminho(Caminho * C) {
+    if (C == NULL) {
+        return;
+    }
+
+    Posicao * Atual = C->Historico;
+
+    while (Atual != NULL) {
+        Posicao * temp = Atual->Proximo;
+        free(Atual);
+        Atual = temp;
+    }
+
+    Comando * aux = C->Instrucoes;
+
+    while (Atual != NULL) {
+        Comando * temp = aux->Proximo;
+        free(aux);
+        aux = temp;
+    }
+
+    free(C);
 }
 
 Posicao * DeterminarFim(Caminho * C) {

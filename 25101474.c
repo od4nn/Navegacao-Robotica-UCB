@@ -91,6 +91,35 @@ Caminho * InicializarCaminho(const char *Sequencia, int xInicial, int yInicial) 
         ultimo_comando = novo_comando;
         novo_caminho->N++;
 
+        switch (Sequencia[i]) {
+            case 'N': {
+                yAtual++;
+                break;
+            }
+            case 'S': {
+                yAtual--;
+                break;
+            }
+            case 'L': {
+                xAtual++;
+                break;
+            }
+            case 'O': {
+                xAtual--;
+                break;
+            }
+        }
+
+        Posicao * nova_posicao = CriarPosicao(xAtual, yAtual);
+
+        if (nova_posicao == NULL) {
+            DestruirCaminho(novo_caminho);
+            return NULL;
+        }
+
+        novo_caminho->Fim->Proximo = nova_posicao;
+        novo_caminho->Fim = nova_posicao;
+
         i++;
     }
     return novo_caminho;
@@ -111,7 +140,7 @@ void DestruirCaminho(Caminho * C) {
 
     Comando * aux = C->Instrucoes;
 
-    while (Atual != NULL) {
+    while (aux != NULL) {
         Comando * temp = aux->Proximo;
         free(aux);
         aux = temp;
@@ -121,7 +150,11 @@ void DestruirCaminho(Caminho * C) {
 }
 
 Posicao * DeterminarFim(Caminho * C) {
-    return NULL;
+    if (C == NULL) {
+        return NULL;
+    }
+
+    return C->Fim;
 }
 
 Posicao * HistoricoPosicoes(Caminho * C) {

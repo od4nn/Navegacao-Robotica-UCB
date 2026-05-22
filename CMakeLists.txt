@@ -8,3 +8,5 @@ add_executable(Navegacao-Robotica
         main.c
         25101474.c
 )
+
+target_link_libraries(Navegacao-Robotica m) #para a funcao distancia geometricas

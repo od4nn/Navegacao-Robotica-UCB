@@ -1,6 +1,7 @@
 #include "caminho.h"
 #include <stdlib.h>
 #include <stdio.h>
+#include <math.h>
 
 static int ComandoValido(char c) {
     return c == 'N' || c == 'S' || c == 'L' || c == 'O';
@@ -158,21 +159,47 @@ Posicao * DeterminarFim(Caminho * C) {
 }
 
 Posicao * HistoricoPosicoes(Caminho * C) {
-    return NULL;
+    if (C == NULL) {
+        return NULL;
+    }
+
+    return C->Historico;
 }
 
 int CalcularDistanciaTotal(Caminho * C) {
-    return -1;
+    if (C == NULL) {
+        return -1;
+    }
+
+    return C->N;
 }
 
 double CalcularDistanciaGeometrica(Caminho * C) {
-    return -1.0;
+    if (C == NULL || C->Inicio == NULL || C->Fim == NULL) {
+        return -1.0;
+    }
+
+    int dx = C->Fim->X - C->Inicio->X;
+    int dy = C->Fim->Y - C->Inicio->Y;
+
+    return sqrt(dx * dx + dy * dy);
 }
 
 int CalcularDistanciaManhattan(Caminho * C) {
-    return -1;
+    if (C == NULL || C->Inicio == NULL || C->Fim == NULL) {
+        return -1;
+    }
+
+    int dx = abs(C->Fim->X - C->Inicio->X);
+    int dy = abs(C->Fim->Y - C->Inicio->Y);
+
+    return dx + dy;
 }
 
 int ContarInstrucoes(Caminho * C) {
-    return -1;
+    if (C == NULL) {
+        return -1;
+    }
+
+    return C->N;
 }
